@@ -1,6 +1,8 @@
 package com.dreamrp.simulator;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.widget.Toast;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -106,6 +108,25 @@ public class MainActivity extends Activity {
         root.addView(b, p);
     }
 
+
+    private void launchGameClient() {
+        Intent intent = getPackageManager()
+                .getLaunchIntentForPackage("top.th1nk.samp");
+
+        if (intent != null) {
+            try {
+                startActivity(intent);
+            } catch (Exception e) {
+                Toast.makeText(this, "Game launch failed: " + e.getMessage(),
+                        Toast.LENGTH_LONG).show();
+            }
+        } else {
+            Toast.makeText(this,
+                    "SA-MP client is not installed.",
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
     private void showHome() {
         setup("WELCOME TO YOUR CITY");
 
@@ -113,7 +134,7 @@ public class MainActivity extends Activity {
         card("SEVER 1", "51.83.49.125 : 29411");
         card("GAME VERSION", "Dream RP Simulator  •  v1.0.0");
 
-        button("▶   PLAY NOW", () -> showDownload());
+        button("▶   PLAY NOW", () -> launchGameClient());
         button("SERVER LIST", () -> showServers());
         button("DOWNLOAD GAME", () -> showDownload());
         button("SETTINGS", () -> showSettings());
